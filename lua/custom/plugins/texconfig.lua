@@ -14,12 +14,20 @@ return {
   },
   {
     "krissen/snacks-bibtex.nvim",
+    branch = 'feature/bibentrycopy',
     dependencies = { "folke/snacks.nvim" },
     opts = {
 
       -- optional overrides (see below)
       global_files = { "~/math/main.bib" },
-      format = "\\cite{%s}",
+      format = " \\cite{%s}",
+      local_bib = {
+        enabled = true,
+        target = "references.bib", -- local file for each project
+        auto_add = true,       -- automatically copy entry on insert
+        create_if_missing = true, -- create the file if it doesn't exist
+      },
+
       display = {
         preview_fields = { "author", "year", "title" },
         preview_fields_separator = " • ", -- customize the separator between fields
