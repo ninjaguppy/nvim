@@ -18,7 +18,7 @@ return {
     opts = {
 
       -- optional overrides (see below)
-      global_files = { "~/math/main.bib" },
+      global_files = { "~/refs/refs.bib" }, -- ~/refs survives the milkbook cutover
       format = " \\cite{%s}",
       local_bib = {
         enabled = true,
