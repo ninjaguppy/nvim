@@ -1,40 +1,42 @@
 # nvim: brief for Claude Code
 
-The user's Neovim config, for **math writing** (LaTeX with vimtex, Markdown, Obsidian-style notes, LuaSnip, Zotero citations), not for programming. Based on kickstart.nvim, plugins via lazy.nvim. Repo: `ninjaguppy/nvim` (**public**), at `~/.config/nvim` on `honeycrisp` and `crunchy-pear`. Shared rules for all projects are in `~/code/CLAUDE.md`; other dotfiles are in `~/dotfiles` (own repo, own CLAUDE.md).
+The user's Neovim config, for **math writing** (LaTeX with vimtex, Markdown, Obsidian-style notes, LuaSnip, Zotero citations), not for programming. Started from kickstart.nvim (since restructured), plugins via lazy.nvim. Repo: `ninjaguppy/nvim` (**public**), at `~/.config/nvim` on `honeycrisp` and `crunchy-pear`. Shared rules for all projects are in `~/code/CLAUDE.md`; other dotfiles are in `~/dotfiles` (own repo, own CLAUDE.md).
 
 ## 1. Hard rules
 
 - **The repo is public.** No secrets, tokens, IPs or private note contents in it.
 - **Experiment in the `dev` worktree, not in `main`.** `~/.config/nvim-dev` is a git worktree of this repo on branch `dev`, started with `NVIM_APPNAME=nvim-dev nvim` (own plugins, state and cache). The user's daily editor (`nvim`, branch `main`) must keep working. Changes reach `main` only by merging `dev` once the user has tried them.
-- **`lua/colemak.lua` is the applied keymap.** A full rewrite of it was drafted in another chat and is **not** applied; don't follow it or assume its bindings exist. Change keys only when asked.
+- **`lua/config/colemak.lua` is the applied keymap.** A full rewrite of it was drafted in another chat and is **not** applied; don't follow it or assume its bindings exist. Change keys only when asked.
 - **Don't hard-code machine paths** (`/Users/lucaskerbs/...`, `~/math/...`) in new code. Use `vim.fn.stdpath(...)`, `~`-relative paths that exist on every machine, or a check like `vim.fn.has('mac')`.
 - **Paper paths go through `~/refs`** (`~/refs/refs.bib`, `~/refs/papers/`), never `~/math/main.bib` or `~/math/papers`: `~/refs` survives the move of Zotero to `milkbook`.
 
 ## 2. Layout
 
-- `init.lua`: kickstart base (about 820 lines): options, lazy setup, LSP/treesitter/formatters, LuaSnip setup, then `require("colemak")` at the end.
-- `lua/options.lua`, `lua/keybindings.lua`, `lua/mathconfig.lua`, `lua/luasnip-helper-functions.lua`.
+- `init.lua` (~20 lines): leader keys, then `config.options`, `config.keymaps`, `config.autocmds`, `config.lazy`, `config.autocorrect`, `config.colemak` (last, so its remaps win), `kernels.setup()`, `git-on-exit.setup()`.
+- `lua/config/`: `options.lua` (all options), `keymaps.lua` (every non-plugin keymap), `autocmds.lua`, `lazy.lua` (bootstrap + `import = 'plugins'`), `autocorrect.lua` (`<C-n>` spell fix), `colemak.lua` (section 4).
+- `lua/plugins/`: lazy specs grouped by concern. `completion` (nvim-cmp + LuaSnip: the one place LuaSnip is set up, plus its `<Tab>` maps), `lsp` (lua_ls via `vim.lsp.config`, lazydev, conform), `treesitter`, `editor` (mini.ai/surround/pairs, oil, sleuth, yaml), `git` (gitsigns, neogit), `ui` (kanagawa, rose-pine, lualine, which-key, noice, todo-comments), `tex` (vimtex: all `g:vimtex_*` in its `init`; snacks-bibtex), `markdown` (vim-markdown), `obsidian`, `research`, `snacks` (pickers, explorer, notifier; most `<leader>` search keys). Plugin keys live in their spec.
+- `luasnippets/`: `tex/` is the snippet set; markdown extends tex (`ls.filetype_extend`), and `markdown/` holds only overrides (`$$` math) at higher priority. Shared helpers (`get_visual`, `tex_utils`): `lua/snippets/util.lua`.
+- `after/ftplugin/{tex,markdown}.lua`: buffer-local options only (`vim.opt_local`). Plugin globals go in the plugin's `init`, not here: ftplugins run after the plugin has read them.
 - `lua/git-on-exit.lua`: on quit (ExitPre), offers to commit + push repos under `~/math/notes` and `~/math/projects` (`<Enter>` commit+push, `m` message, `Z` nothing). Uses only the `github.com` remote, never Overleaf. Prompt is `confirm()`, not a float: after `ZZ`/`:x` Neovim draws no window text; noice is paused for it.
-- `lua/colemak.lua`: Colemak-DH keymap (see section 4).
-- `lua/custom/plugins/*.lua`: one lazy spec per file (texconfig = vimtex + snacks-bibtex, obsidian, zotcite, snacks, telescope, oil, which-key, …). `lua/custom/luasnippets/`: snippets.
-- `lua/kernels/`: the user's own daily-notes / export module (`notes_dir = ~/math/notes`, template `~/math/notes/templates/template.tex`, exports in `~/math/notes/exports`).
-- `lua/kickstart/plugins/`: optional kickstart extras.
-- `spell/en.utf-8.add`: tracked spell list (on `main`).
+- `lua/kernels/`: the user's own daily-notes / export module; `setup()` registers `:ExportNote` and `:KernelsDailyNote` (`notes_dir = ~/math/notes`, template `~/math/notes/templates/template.tex`, exports in `~/math/notes/exports`).
+- `spell/en.utf-8.add`: tracked spell list.
+- One tool per job: explorers are oil (`<leader>fo`) and the snacks explorer (`<leader>e`, `\`); notifications go to the snacks notifier (noice has `notify = false`); pickers are snacks (telescope is gone; obsidian uses mini.pick, as obsidian.nvim 3.x can't use snacks).
 
 ## 3. Branches and what's pending
 
 - `dev` was merged into `main` on 2026-12-20, so `main` and `dev` now hold the same work. `main` has:
-  - research.nvim loaded from GitHub with `dev = true`; lazy's `dev = { path = '~/code', fallback = true }` uses the `~/code/<name>` checkout when it exists. Pattern for any new plugin of the user's: `lua/custom/plugins/research.lua`.
+  - research.nvim loaded from GitHub with `dev = true`; lazy's `dev = { path = '~/code', fallback = true }` uses the `~/code/<name>` checkout when it exists. Pattern for any new plugin of the user's: `lua/plugins/research.lua`.
   - which-key `<leader>p` = [P]apers group.
   - snacks-bibtex reads `~/refs/refs.bib`.
   - luasnip paths via `stdpath('config')` (so NVIM_APPNAME configs load their own snippets).
   - nvim-treesitter pinned to `master` (this config uses the master API); latex parser not auto-installed (vimtex highlights; the parser needs the tree-sitter CLI).
   - `python3_host_prog` set only when `~/.venv/bin/python` exists.
-- The merge is not pushed yet. Once it is, run `git pull` in crunchy-pear's `~/.config/nvim` and `~/.config/nvim-dev` (fast-forward `dev` to `main` there too).
+- `dev` now also has the restructure (2026-12-20; bug fixes, snippet dedupe, plugin cleanup, init.lua split, LSP on `vim.lsp.config`), **not merged** into `main` until the user has tried it.
+- The earlier merge is not pushed yet. Once it is, run `git pull` in crunchy-pear's `~/.config/nvim` and `~/.config/nvim-dev` (fast-forward `dev` to `main` there too).
 
 ## 4. Keyboard (Colemak-DH)
 
-Applied mappings in `lua/colemak.lua` (normal, visual, operator-pending unless noted):
+Applied mappings in `lua/config/colemak.lua` (normal, visual, operator-pending unless noted):
 
 | Key | Does | Key | Does |
 |---|---|---|---|
