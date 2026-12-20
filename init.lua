@@ -753,6 +753,9 @@ require('lazy').setup({
   --    For additional information, see `:help lazy.nvim-lazy.nvim-structuring-your-plugins`
   { import = 'custom.plugins' },
 }, {
+  -- Plugins marked `dev = true` load from ~/code/<name> when that checkout exists
+  -- (edit + restart, no push needed); elsewhere they are cloned from GitHub.
+  dev = { path = '~/code', fallback = true },
   ui = {
     -- If you are using a Nerd Font: set icons to an empty table which will use the
     -- default lazy.nvim defined Nerd Font icons, otherwise define a unicode icons table
