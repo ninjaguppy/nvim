@@ -697,12 +697,14 @@ require('lazy').setup({
   },
   { -- Highlight, edit, and navigate code
     'nvim-treesitter/nvim-treesitter',
+    branch = 'master', -- this config uses the master API (nvim-treesitter.configs); 'main' is a rewrite
     build = ':TSUpdate',
     opts = {
       ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'vim', 'vimdoc' },
       -- Autoinstall languages that are not installed
       auto_install = true,
-      ignore_install = { 'markdown' },
+      -- latex: highlighting comes from vimtex, and building this parser needs the tree-sitter CLI
+      ignore_install = { 'markdown', 'latex' },
       highlight = {
         enable = true,
         -- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
