@@ -541,11 +541,16 @@ require('lazy').setup({
           --   end,
           -- },
         },
+        -- The one place LuaSnip is set up and its snippets loaded.
+        -- (<leader>L in lua/keybindings.lua reloads the snippets.)
         opts = {
-          --enable_autosnippets = true,
-
-          --store_selection_keys = "<Tab>",
-        }
+          enable_autosnippets = true,
+          store_selection_keys = '<Tab>',
+        },
+        config = function(_, opts)
+          require('luasnip').setup(opts)
+          require('luasnip.loaders.from_lua').load { paths = vim.fn.stdpath 'config' .. '/lua/custom/luasnippets/' }
+        end,
       },
       'saadparwaiz1/cmp_luasnip',
 
@@ -562,7 +567,6 @@ require('lazy').setup({
       -- See `:help cmp`
       local cmp = require 'cmp'
       local luasnip = require 'luasnip'
-      luasnip.config.setup {}
 
       cmp.setup {
         snippet = {
@@ -815,14 +819,5 @@ require("colemak")
 require("mathconfig")
 require("git-on-exit").setup()
 
-
-local ls = require("luasnip")
-
-ls.setup({
-  enable_autosnippets = true,
-
-  store_selection_keys = "<Tab>",
-})
-require("luasnip.loaders.from_lua").load({ paths = vim.fn.stdpath("config") .. "/lua/custom/luasnippets/" })
 
 --maybe we want to load the new keymap as the very first thing?
