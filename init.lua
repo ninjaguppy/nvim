@@ -791,8 +791,11 @@ require('lazy').setup({
 --This (hopefully) disables treesitter in markdown
 --vim.api.nvim_create_autocmd({ 'FIleType' }, { pattern = 'md', command = 'TSBufDisable highlight' })
 
--- this ands python
-vim.g.python3_host_prog = '/Users/lucaskerbs/.venv/bin/python'
+-- Python provider: use ~/.venv if this machine has one, else let Neovim find python3
+local venv_python = vim.fn.expand '~/.venv/bin/python'
+if vim.fn.executable(venv_python) == 1 then
+  vim.g.python3_host_prog = venv_python
+end
 
 ---- Snippet Config ----
 -- First we want to load the snippets I have saved locally
