@@ -814,6 +814,7 @@ require("keybindings")
 require("options")
 require("colemak")
 require("mathconfig")
+require("git-on-exit").setup()
 
 
 local ls = require("luasnip")
