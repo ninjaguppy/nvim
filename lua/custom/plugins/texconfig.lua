@@ -2,7 +2,21 @@ return {
   {
     'lervag/vimtex',
     --    ft = { 'markdown', 'tex' }
-    lazy = false
+    lazy = false,
+    -- Set before vimtex loads: it reads these once, on the first tex buffer.
+    init = function()
+      -- SyncTeX with sioyek. <localleader>lv = forward search (jump the PDF to
+      -- the cursor). Inverse search: in sioyek press <F4> (synctex mode), then
+      -- right-click the PDF to jump here. vimtex passes sioyek the inverse-search
+      -- command itself, so this only works for PDFs opened from vimtex.
+      vim.g.vimtex_view_method = 'sioyek'
+      -- The macOS app bundle doesn't put sioyek on PATH.
+      local mac_sioyek = '/Applications/sioyek.app/Contents/MacOS/sioyek'
+      if vim.fn.has('mac') == 1 and vim.fn.executable('sioyek') == 0
+          and vim.fn.executable(mac_sioyek) == 1 then
+        vim.g.vimtex_view_sioyek_exe = mac_sioyek
+      end
+    end,
   },
   {
     --'KeitaNakamura/tex-conceal.vim',
