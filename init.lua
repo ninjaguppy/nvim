@@ -697,12 +697,14 @@ require('lazy').setup({
   },
   { -- Highlight, edit, and navigate code
     'nvim-treesitter/nvim-treesitter',
+    branch = 'master', -- this config uses the master API (nvim-treesitter.configs); 'main' is a rewrite
     build = ':TSUpdate',
     opts = {
       ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'vim', 'vimdoc' },
       -- Autoinstall languages that are not installed
       auto_install = true,
-      ignore_install = { 'markdown' },
+      -- latex: highlighting comes from vimtex, and building this parser needs the tree-sitter CLI
+      ignore_install = { 'markdown', 'latex' },
       highlight = {
         enable = true,
         -- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
@@ -753,6 +755,9 @@ require('lazy').setup({
   --    For additional information, see `:help lazy.nvim-lazy.nvim-structuring-your-plugins`
   { import = 'custom.plugins' },
 }, {
+  -- Plugins marked `dev = true` load from ~/code/<name> when that checkout exists
+  -- (edit + restart, no push needed); elsewhere they are cloned from GitHub.
+  dev = { path = '~/code', fallback = true },
   ui = {
     -- If you are using a Nerd Font: set icons to an empty table which will use the
     -- default lazy.nvim defined Nerd Font icons, otherwise define a unicode icons table
@@ -786,8 +791,11 @@ require('lazy').setup({
 --This (hopefully) disables treesitter in markdown
 --vim.api.nvim_create_autocmd({ 'FIleType' }, { pattern = 'md', command = 'TSBufDisable highlight' })
 
--- this ands python
-vim.g.python3_host_prog = '/Users/lucaskerbs/.venv/bin/python'
+-- Python provider: use ~/.venv if this machine has one, else let Neovim find python3
+local venv_python = vim.fn.expand '~/.venv/bin/python'
+if vim.fn.executable(venv_python) == 1 then
+  vim.g.python3_host_prog = venv_python
+end
 
 ---- Snippet Config ----
 -- First we want to load the snippets I have saved locally
@@ -815,6 +823,6 @@ ls.setup({
 
   store_selection_keys = "<Tab>",
 })
-require("luasnip.loaders.from_lua").load({ paths = "~/.config/nvim/lua/custom/luasnippets/" })
+require("luasnip.loaders.from_lua").load({ paths = vim.fn.stdpath("config") .. "/lua/custom/luasnippets/" })
 
 --maybe we want to load the new keymap as the very first thing?

@@ -40,5 +40,5 @@ vim.keymap.set("n", "<leader>nn", [[<cmd>KernelsDailyNote<cr>]], { desc = "Open 
 
 -- This allows us to use <leader>L to reload the snippets at any time
 vim.keymap.set('n', '<Leader>L',
-  '<Cmd>lua require("luasnip.loaders.from_lua").load({paths = "~/.config/nvim/lua/custom/luasnippets/"})<CR>',
+  '<Cmd>lua require("luasnip.loaders.from_lua").load({paths = vim.fn.stdpath("config") .. "/lua/custom/luasnippets/"})<CR>',
   { desc = "Reload [L]uasnip" })
