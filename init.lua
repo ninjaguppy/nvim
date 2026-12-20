@@ -815,6 +815,6 @@ ls.setup({
 
   store_selection_keys = "<Tab>",
 })
-require("luasnip.loaders.from_lua").load({ paths = "~/.config/nvim/lua/custom/luasnippets/" })
+require("luasnip.loaders.from_lua").load({ paths = vim.fn.stdpath("config") .. "/lua/custom/luasnippets/" })
 
 --maybe we want to load the new keymap as the very first thing?

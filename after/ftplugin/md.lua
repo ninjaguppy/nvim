@@ -16,7 +16,7 @@ vim.g.vim_markdown_math = 1
 -- disables vimtex from fucking with my shortcuts
 --vim.g.vimtex_imaps_enabled = false
 
-require("luasnip.loaders.from_lua").load({ paths = "~/.config/nvim/lua/custom/luasnippets/" })
+require("luasnip.loaders.from_lua").load({ paths = vim.fn.stdpath("config") .. "/lua/custom/luasnippets/" })
 
 -- Ensures that luasnip loads correctly
 local ls = require("luasnip")
