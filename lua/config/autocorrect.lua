@@ -1,17 +1,4 @@
---set options for line wrapping:
-vim.opt.textwidth = 80
-vim.opt.foldenable = false
-
-vim.opt.timeoutlen = 0
-
--- Turn on spell-check by default
-vim.opt.spell = true
-
--- Keep added words (zg/zw) in the config repo so they sync across machines
-vim.opt.spellfile = vim.fn.stdpath("config") .. "/spell/en.utf-8.add"
-
--- Toggle spell-check with <Space> + S
-vim.keymap.set("n", "<Leader>S", ":set spell!<CR>", { desc = "Toggle spell check", silent = true })
+-- <C-n> (normal and insert): fix the nearest misspelling on screen.
 
 local autocorrect_ns = vim.api.nvim_create_namespace("autocorrect-visible")
 
