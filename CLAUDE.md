@@ -22,14 +22,14 @@ The user's Neovim config, for **math writing** (LaTeX with vimtex, Markdown, Obs
 
 ## 3. Branches and what's pending
 
-- **`main`**: 2 commits not in `dev` (spell list tracking). Running on honeycrisp. crunchy-pear's checkout is behind (`git pull` there).
-- **`dev`**: 9 commits not in `main`:
+- `dev` was merged into `main` on 2026-12-20, so `main` and `dev` now hold the same work. `main` has:
   - research.nvim loaded from GitHub with `dev = true`; lazy's `dev = { path = '~/code', fallback = true }` uses the `~/code/<name>` checkout when it exists. Pattern for any new plugin of the user's: `lua/custom/plugins/research.lua`.
   - which-key `<leader>p` = [P]apers group.
-  - snacks-bibtex reads `~/refs/refs.bib` (main still reads `~/math/main.bib`); dropped the pin to a deleted branch.
+  - snacks-bibtex reads `~/refs/refs.bib`.
   - luasnip paths via `stdpath('config')` (so NVIM_APPNAME configs load their own snippets).
   - nvim-treesitter pinned to `master` (this config uses the master API); latex parser not auto-installed (vimtex highlights; the parser needs the tree-sitter CLI).
-- **Merging `dev` into `main` is the next step, when the user says so.** Expect one conflict: `dev`'s `.gitignore` ignores all of `spell/`, but `main` now tracks `spell/*.add`. Keep main's version (ignore only `spell/*.spl`). After the merge, `nvim` on `main` loads research.nvim too.
+  - `python3_host_prog` set only when `~/.venv/bin/python` exists.
+- The merge is not pushed yet. Once it is, run `git pull` in crunchy-pear's `~/.config/nvim` and `~/.config/nvim-dev` (fast-forward `dev` to `main` there too).
 
 ## 4. Keyboard (Colemak-DH)
 
@@ -46,8 +46,8 @@ New mappings must not collide with these. Note: the left-motion line has `onorem
 
 ## 5. Needed changes (in rough order)
 
-1. **Portability: `vim.g.python3_host_prog`** (`init.lua`, near line 790) is hard-coded to `/Users/lucaskerbs/.venv/bin/python`, which doesn't exist on crunchy-pear. Set it only when the path exists, or pick it per OS.
-2. **Merge `dev` → `main`** (section 3), then `git pull` on crunchy-pear.
+1. **Push the merge and pull it on crunchy-pear** (section 3), when the user says so.
+2. **research.nvim `pdf_dir`** is `~/Library/CloudStorage/Dropbox/zot`, a macOS-only path; confirm it exists on crunchy-pear (or guard it).
 3. **Notes paths:** `lua/kernels` hard-codes `~/math/notes`. `~/math` exists on crunchy-pear but its contents may differ from honeycrisp's; ask the user where notes live on each machine before changing anything. This is also the "where do daily notes live" question in research.nvim's CLAUDE.md, so settle it once for both.
 4. **Obsidian workspaces** point at `~/stacks` and `~/the-forest`; check whether they exist on crunchy-pear and make obsidian.nvim skip missing ones rather than error.
 5. **crunchy-pear readiness:** after 1–4, open `nvim` there and run `:checkhealth` and `:Lazy`. crunchy-pear has Neovim 0.13, honeycrisp 0.12.6: avoid APIs newer than 0.12 or guard them.
