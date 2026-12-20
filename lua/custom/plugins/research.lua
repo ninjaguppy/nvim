@@ -10,6 +10,7 @@ return {
     config = function()
       require("research").setup({
         -- defaults: bib = "~/refs/refs.bib", papers = "~/refs/papers", dry_run = true
+        pdf_dir = "~/Library/CloudStorage/Dropbox/zot", -- ZotMoov's folder: :Triage checks it for duplicates
       })
     end,
   },
