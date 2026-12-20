@@ -557,7 +557,7 @@ require('lazy').setup({
       'hrsh7th/cmp-nvim-lsp',
       'hrsh7th/cmp-path',
       --'jalvesaq/cmp-zotcite'
-      --'micangl/cmp-vimtex',
+      'micangl/cmp-vimtex', -- only offers items in tex buffers
       'jc-doyle/cmp-pandoc-references'
     },
     config = function()
@@ -631,6 +631,7 @@ require('lazy').setup({
           { name = 'luasnip' },
           { name = 'path' },
           { name = 'pandoc_references' },
+          { name = 'vimtex' },
           { name = 'buffer' },
         },
       }
