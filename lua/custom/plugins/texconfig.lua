@@ -14,7 +14,6 @@ return {
   },
   {
     "krissen/snacks-bibtex.nvim",
-    branch = 'feature/bibentrycopy',
     dependencies = { "folke/snacks.nvim" },
     opts = {
 
