@@ -1,1 +1,0 @@
-/Users/lucaskerbs/.config/nvim/lua/custom/luasnippets/tex/delimiters.lua

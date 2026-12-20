@@ -548,8 +548,10 @@ require('lazy').setup({
           store_selection_keys = '<Tab>',
         },
         config = function(_, opts)
-          require('luasnip').setup(opts)
-          require('luasnip.loaders.from_lua').load { paths = vim.fn.stdpath 'config' .. '/lua/custom/luasnippets/' }
+          local ls = require 'luasnip'
+          ls.setup(opts)
+          ls.filetype_extend('markdown', { 'tex' }) -- markdown/ holds only the $$ overrides
+          require('luasnip.loaders.from_lua').load { paths = vim.fn.stdpath 'config' .. '/luasnippets/' }
         end,
       },
       'saadparwaiz1/cmp_luasnip',
@@ -803,8 +805,6 @@ end
 ---- Snippet Config ----
 -- First we want to load the snippets I have saved locally
 --require('luasnip.loaders.from_lua').load({ paths = '~/.config/nvim/luasnippets/' })
--- Then we want to soure the helper functions we write:
-require('luasnip-helper-functions')
 -- Second we went how we navigate snippets
 vim.cmd [[
 " Expand or jump in insert mode
