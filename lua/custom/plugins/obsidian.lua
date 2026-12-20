@@ -19,9 +19,14 @@ return {
   dependencies = {
     -- Required.
     "nvim-lua/plenary.nvim",
+    "echasnovski/mini.nvim", -- for mini.pick, the picker below
 
     -- see below for full list of optional dependencies 👇
   },
+  config = function(_, opts)
+    require("mini.pick").setup()
+    require("obsidian").setup(opts)
+  end,
   opts = {
     workspaces = {
       {
@@ -201,7 +206,8 @@ return {
 
     picker = {
       -- Set your preferred picker. Can be one of 'telescope.nvim', 'fzf-lua', or 'mini.pick'.
-      name = "telescope.nvim",
+      -- telescope is disabled in this config; obsidian.nvim 3.x can't use snacks
+      name = "mini.pick",
       -- Optional, configure key mappings for the picker. These are the defaults.
       -- Not all pickers support all mappings.
       mappings = {
