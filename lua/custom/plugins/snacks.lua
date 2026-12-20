@@ -75,7 +75,6 @@ return {
     { '<leader>s"',      function() Snacks.picker.registers() end,                               desc = "Registers" },
     { '<leader>s/',      function() Snacks.picker.search_history() end,                          desc = "Search History" },
     { "<leader>sa",      function() Snacks.picker.autocmds() end,                                desc = "[A]utocmds" },
-    { "<leader>sb",      function() Snacks.picker.lines() end,                                   desc = "[B]uffer Lines" },
     { "<leader>sc",      function() Snacks.picker.command_history() end,                         desc = "[c]ommand History" },
     { "<leader>sC",      function() Snacks.picker.commands() end,                                desc = "[C]ommands" },
     { "<leader>sd",      function() Snacks.picker.diagnostics() end,                             desc = "[D]iagnostics" },
