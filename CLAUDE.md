@@ -14,6 +14,7 @@ The user's Neovim config, for **math writing** (LaTeX with vimtex, Markdown, Obs
 
 - `init.lua`: kickstart base (about 820 lines): options, lazy setup, LSP/treesitter/formatters, LuaSnip setup, then `require("colemak")` at the end.
 - `lua/options.lua`, `lua/keybindings.lua`, `lua/mathconfig.lua`, `lua/luasnip-helper-functions.lua`.
+- `lua/git-on-exit.lua`: on quit (ExitPre), offers to commit + push repos under `~/math/notes` and `~/math/projects` (`<Enter>` commit+push, `m` message, `Z` nothing). Uses only the `github.com` remote, never Overleaf. Prompt is `confirm()`, not a float: after `ZZ`/`:x` Neovim draws no window text; noice is paused for it.
 - `lua/colemak.lua`: Colemak-DH keymap (see section 4).
 - `lua/custom/plugins/*.lua`: one lazy spec per file (texconfig = vimtex + snacks-bibtex, obsidian, zotcite, snacks, telescope, oil, which-key, …). `lua/custom/luasnippets/`: snippets.
 - `lua/kernels/`: the user's own daily-notes / export module (`notes_dir = ~/math/notes`, template `~/math/notes/templates/template.tex`, exports in `~/math/notes/exports`).
