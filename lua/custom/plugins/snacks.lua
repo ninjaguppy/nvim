@@ -32,7 +32,21 @@ return {
         "png", "pdf", "jpg"
       }
     },
-    notifier = { enabled = true },
+    notifier = {
+      enabled = true,
+      -- Hide ripgrep's stderr noise (these were noice routes before).
+      filter = function(notif)
+        local msg = notif.msg or ""
+        for _, pat in ipairs({
+          "Captured stderr output while running command 'rg' with args",
+          "rg: error parsing glob",
+          "Command 'rg' with args",
+        }) do
+          if msg:find(pat, 1, true) then return false end
+        end
+        return true
+      end,
+    },
     quickfile = { enabled = true },
     scope = { enabled = true },
     scroll = { enabled = true },
@@ -47,6 +61,7 @@ return {
     { "<leader>/",       function() Snacks.picker.grep() end,                                    desc = "Grep" },
     { "<leader>:",       function() Snacks.picker.command_history() end,                         desc = "Command History" },
     { "<leader>e",       function() Snacks.explorer() end,                                       desc = "File Explorer" },
+    { "\\",              function() Snacks.explorer.reveal() end,                                desc = "Reveal file in explorer" },
 
     -- find
     { "<leader>fb",      function() Snacks.picker.buffers() end,                                 desc = "[B]uffers" },

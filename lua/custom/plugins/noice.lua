@@ -3,7 +3,8 @@ return {
     "folke/noice.nvim",
     event = "VeryLazy",
     opts = {
-      -- add any options
+      -- vim.notify is left to the snacks notifier (lua/custom/plugins/snacks.lua)
+      notify = { enabled = false },
       lsp = {
         -- override markdown rendering so that **cmp** and other plugins use **Treesitter**
         override = {
@@ -50,40 +51,10 @@ return {
         inc_rename = false,           -- enables an input dialog for inc-rename.nvim
         lsp_doc_border = false,       -- add a border to hover docs and signature help
       },
-      routes = {
-        {
-          view = "mini",
-          filter = {
-            event = "notify",
-            find = "Captured stderr output while running command 'rg' with args",
-          },
-          opts = { skip = true },
-        },
-        {
-          view = "mini",
-          filter = {
-            event = "notify",
-            find = "rg: error parsing glob",
-          },
-          opts = { skip = true },
-        },
-        {
-          view = "mini",
-          filter = {
-            event = "notify",
-            find = "Command 'rg' with args",
-          },
-          opts = { skip = true },
-        },
-      },
     },
     dependencies = {
       -- if you lazy-load any plugin below, make sure to add proper `module="..."` entries
       "MunifTanjim/nui.nvim",
-      -- OPTIONAL:
-      --   `nvim-notify` is only needed, if you want to use the notification view.
-      --   If not available, we use `mini` as the fallback
-      "rcarriga/nvim-notify",
     },
   }
 }

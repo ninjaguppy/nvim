@@ -9,7 +9,7 @@ vim.keymap.set("n", "<leader>fs", [[<cmd>w<cr>]], { desc = "[F]ile [S]ave" })
 vim.keymap.set("n", "<leader>fo", [[<cmd>Oil<cr>]], { desc = "[O]il" })
 
 --Navigating Buffers
-vim.keymap.set("n", "<leader>bb", [[<cmd>Neotree toggle show buffers<cr>]], { desc = "View [B]uffers" })
+vim.keymap.set("n", "<leader>bb", function() Snacks.picker.buffers() end, { desc = "View [B]uffers" })
 vim.keymap.set("n", "<leader>`", [[<cmd>b#<cr>]], { desc = "Switch to previous buffer" })
 vim.keymap.set("n", "<leader>bk", [[<cmd>bp<bar>sp<bar>bn<bar>bd<cr>]], { desc = "[K]ill buffer and window" })
 
