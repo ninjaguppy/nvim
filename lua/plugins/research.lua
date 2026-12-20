@@ -11,6 +11,9 @@ return {
       require("research").setup({
         -- defaults: bib = "~/refs/refs.bib", papers = "~/refs/papers", dry_run = true
         pdf_dir = "~/Library/CloudStorage/Dropbox/zot", -- ZotMoov's folder: :Triage checks it for duplicates
+        notes = { dir = "~/math/notes" }, -- daily notes: :DailyNote, <leader>nn
+        llm = { model = "qwen3.5:9b" }, -- local Ollama (crunchy-pear; tunnel on honeycrisp)
+        keymaps = { today = "<leader>nn" },
       })
     end,
   },

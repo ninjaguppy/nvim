@@ -35,7 +35,6 @@ map('n', '<leader>bk', '<cmd>bp<bar>sp<bar>bn<bar>bd<cr>', { desc = '[K]ill buff
 
 -- Writing
 map('n', '<leader>S', '<cmd>set spell!<CR>', { desc = 'Toggle spell check', silent = true })
-map('n', '<leader>nn', '<cmd>KernelsDailyNote<cr>', { desc = 'Open Daily [N]ote' })
 map('n', '<leader>L', function()
   require('luasnip.loaders.from_lua').load { paths = vim.fn.stdpath 'config' .. '/luasnippets/' }
 end, { desc = 'Reload [L]uasnip' })

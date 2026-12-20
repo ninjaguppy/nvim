@@ -3,7 +3,7 @@
 --   lua/config/    options, keymaps, autocmds, lazy bootstrap, Colemak remaps
 --   lua/plugins/   lazy specs, grouped by concern
 --   luasnippets/   snippets (markdown extends tex)
---   lua/kernels/   daily notes + note export;  lua/git-on-exit.lua
+--   lua/kernels/   note export (daily notes: research.nvim);  lua/git-on-exit.lua
 
 -- Leader must be set before lazy loads any plugin
 vim.g.mapleader = ' '
