@@ -1,5 +1,5 @@
 -- Buffer-local settings for tex buffers. vimtex's own options (g:vimtex_*)
--- are set in lua/custom/plugins/texconfig.lua: vimtex reads them before this
+-- are set in lua/plugins/tex.lua (vimtex's init): vimtex reads them before this
 -- file runs, so setting them here came too late for the first tex buffer.
 local opt = vim.opt_local
 opt.conceallevel = 1

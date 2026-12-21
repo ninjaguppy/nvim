@@ -1,5 +1,5 @@
 -- research.nvim: installed from GitHub (private: ninjaguppy/math-research-nvim).
--- dev = true + lazy's dev.path in init.lua: on a machine with ~/code/math-research-nvim,
+-- dev = true + lazy's dev.path in lua/config/lazy.lua: on a machine with ~/code/math-research-nvim,
 -- lazy uses that local checkout instead of the clone.
 return {
   {

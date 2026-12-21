@@ -72,7 +72,7 @@ return {
     "folke/noice.nvim",
     event = "VeryLazy",
     opts = {
-      -- vim.notify is left to the snacks notifier (lua/custom/plugins/snacks.lua)
+      -- vim.notify is left to the snacks notifier (lua/plugins/snacks.lua)
       notify = { enabled = false },
       lsp = {
         -- override markdown rendering so that **cmp** and other plugins use **Treesitter**
