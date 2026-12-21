@@ -16,6 +16,8 @@ return {
         digest = {
           categories = { "math.GT", "math.GR", "math.DS", "math.GN", "math.MG" },
           interests_file = "~/math/notes/research-interests.txt", -- private notes repo; used for ranking
+          -- nightly PDFs (crunchy-pear): one folder per month in the notes repo, committed + pushed
+          pdf = { dir = "~/math/notes/%Y-%m/arxiv", keep_days = false, git = "push" },
         },
         keymaps = { today = "<leader>nn", digest = "<leader>pd" },
       })
