@@ -48,6 +48,8 @@ return {
         { "<leader>h_", hidden = true },
         { "<leader>n",  group = "[N]otes" },
         { "<leader>n_", hidden = true },
+        { "<leader>o",  group = "[O]mniFocus" },
+        { "<leader>o_", hidden = true },
         { "<leader>p",  group = "[P]apers" },
         { "<leader>p_", hidden = true },
         { "<leader>r",  group = "[R]ename" },

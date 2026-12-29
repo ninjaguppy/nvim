@@ -1,5 +1,5 @@
 -- nvim-omnifocus: installed from GitHub (private: ninjaguppy/nvim-omnifocus).
--- dev = true + lazy's dev.path in init.lua: on a machine with ~/code/nvim-omnifocus,
+-- dev = true + lazy's dev.path in lua/config/lazy.lua: on a machine with ~/code/nvim-omnifocus,
 -- lazy uses that local checkout instead of the clone.
 -- Commands: :OmniFocus now | deep | inbox | stalled | capture[!] [text] | new | dryrun |
 -- sync | link | project | review[!] | health; :checkhealth omnifocus.
