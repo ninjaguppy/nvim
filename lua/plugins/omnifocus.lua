@@ -26,7 +26,12 @@ return {
         -- Starting (Deep's "Start", :OmniFocus next) and finishing (any real completion) a
         -- task leave a comment line in today's daily note through research.nvim.
         on_start = function(t) log_in_today_note("started", t) end,
-        on_finish = function(t) log_in_today_note("finished", t) end,
+        -- Finishing a reading task (cite: line) also tags its paper _keep in Zotero.
+        on_finish = function(t)
+          log_in_today_note("finished", t)
+          local ok, research = pcall(require, "research")
+          if ok and research.reading_finished then research.reading_finished(t) end
+        end,
         -- <leader>o = OmniFocus + todos. research.nvim maps the rest of the tree:
         -- ot/oT add a todo (tracked/local), os/oS search todos, ol link line, og go to link;
         -- <C-t> in insert mode (.tex) inserts \todo{}. Inside task lists a one-key menu does
@@ -42,8 +47,7 @@ return {
           link = "<leader>om", -- link this manuscript to a project
           next = "<leader>oN", -- this manuscript's next action, then its successor
           ["sync all"] = "<leader>oY", -- \todo sync across all the notes (todo.all)
-          ["review!"] = "<leader>oR", -- weekly review with the local Ollama summary
-          stalled = "<leader>ok", -- stuck projects and action groups
+          -- review! and stalled stay commands only (setup review 2026-12-29: fewer keys)
           -- capture (<leader>oc) also works in visual mode: the selection becomes the task.
         },
         hosts = {
