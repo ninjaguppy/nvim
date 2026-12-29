@@ -10,18 +10,23 @@ return {
     lazy = false,
     dependencies = { "folke/snacks.nvim" }, -- picker (falls back to vim.ui.select)
     config = function()
+      -- `% started: <task> (of:<id>)` / `% finished: …` at the end of today's note.
+      local function log_in_today_note(what, t)
+        local ok, research = pcall(require, "research")
+        if not (ok and research.notes and research.notes.append_today) then return end
+        local name = (t.name or ""):gsub("%s+", " ")
+        local project = t.project and t.project ~= "" and (" [" .. t.project .. "]") or ""
+        research.notes.append_today({ ("%% %s: %s%s (of:%s)"):format(what, name, project, t.id) })
+      end
       require("omnifocus").setup({
         backend = "relay", -- FocusRelay reads/edits; Omni Automation (scripts/of.js) creates etc.
         dry_run = true, -- writes are only logged (~/.local/state/nvim-omnifocus/writes.log); :OmniFocus dryrun off
         review = { model = "gemma4:26b" }, -- weekly review summary, local Ollama only
         ask = { model = "gemma4:26b" }, -- "ask the model" in the task menu, local Ollama only
-        -- Deep list "Start": log it in today's daily note through research.nvim.
-        on_pick = function(t)
-          local ok, research = pcall(require, "research")
-          if ok and research.notes and research.notes.append_today then
-            research.notes.append_today({ ("%% started: %s (of:%s)"):format(t.name, t.id) })
-          end
-        end,
+        -- Starting (Deep's "Start", :OmniFocus next) and finishing (any real completion) a
+        -- task leave a comment line in today's daily note through research.nvim.
+        on_start = function(t) log_in_today_note("started", t) end,
+        on_finish = function(t) log_in_today_note("finished", t) end,
         -- <leader>o = OmniFocus + todos. research.nvim maps the rest of the tree:
         -- ot/oT add a todo (tracked/local), os/oS search todos, ol link line, og go to link;
         -- <C-t> in insert mode (.tex) inserts \todo{}. Inside task lists a one-key menu does
