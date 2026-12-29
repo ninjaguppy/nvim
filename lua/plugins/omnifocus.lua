@@ -40,6 +40,11 @@ return {
           sync = "<leader>oy", -- \todo sync for this .tex buffer
           project = "<leader>op", -- this manuscript's project tasks
           link = "<leader>om", -- link this manuscript to a project
+          next = "<leader>oN", -- this manuscript's next action, then its successor
+          ["sync all"] = "<leader>oY", -- \todo sync across all the notes (todo.all)
+          ["review!"] = "<leader>oR", -- weekly review with the local Ollama summary
+          stalled = "<leader>ok", -- stuck projects and action groups
+          -- capture (<leader>oc) also works in visual mode: the selection becomes the task.
         },
         hosts = {
           Mac = { -- honeycrisp: its own OmniFocus; Ollama on crunchy-pear through a tunnel
