@@ -22,7 +22,20 @@ return {
             research.notes.append_today({ ("%% started: %s (of:%s)"):format(t.name, t.id) })
           end
         end,
-        keymaps = {}, -- none yet: subcommand -> key, e.g. { now = "<leader>on", capture = "<leader>oc" }
+        -- <leader>o = OmniFocus + todos. research.nvim maps the rest of the tree:
+        -- ot/oT add a todo (tracked/local), os/oS search todos, ol link line, og go to link;
+        -- <C-t> in insert mode (.tex) inserts \todo{}. Inside task lists a one-key menu does
+        -- complete/flag/defer/... so no per-action keys.
+        keymaps = {
+          now = "<leader>on", -- flagged or due within 3 days
+          deep = "<leader>od",
+          inbox = "<leader>oi",
+          capture = "<leader>oc",
+          review = "<leader>or",
+          sync = "<leader>oy", -- \todo sync for this .tex buffer
+          project = "<leader>op", -- this manuscript's project tasks
+          link = "<leader>om", -- link this manuscript to a project
+        },
         hosts = {
           Mac = { -- honeycrisp: its own OmniFocus; Ollama on crunchy-pear through a tunnel
             host = "local",
